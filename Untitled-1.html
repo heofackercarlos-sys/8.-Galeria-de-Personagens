@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Galeria de Personagens</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a2e;
+      color: #e8e8f0;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #AFA9EC;
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .item {
+      background: #16213e;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .item:hover {
+      border-color: #7F77DD;
+    }
+
+    /* Classe aplicada quando o item está selecionado */
+    .item.selecionado {
+      border-color: #7F77DD;
+      background: #1e1a3e;
+    }
+
+    .item.selecionado .item-nome {
+      color: #AFA9EC;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0 auto 8px;
+    }
+
+    .av-roxo    { background: #EEEDFE; color: #3C3489; }
+    .av-azul    { background: #E6F1FB; color: #0C447C; }
+    .av-verde   { background: #E1F5EE; color: #085041; }
+    .av-amarelo { background: #FAEEDA; color: #633806; }
+    .av-vermelho{ background: #FCEBEB; color: #791F1F; }
+    .av-coral   { background: #FAECE7; color: #712B13; }
+
+    .item-nome {
+      font-size: 13px;
+      font-weight: bold;
+      color: #e8e8f0;
+      margin-bottom: 4px;
+    }
+
+    .item-tipo {
+      font-size: 11px;
+      color: #888;
+    }
+
+    /* Painel de detalhes */
+    #detalhes {
+      display: none;
+      background: #16213e;
+      border: 1px solid #534AB7;
+      border-radius: 10px;
+      padding: 20px;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    #detalhes.visivel {
+      display: flex;
+    }
+
+    #det-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    #det-nome {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #e8e8f0;
+    }
+
+    #det-desc {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+      margin: 2px;
+    }
+
+    .tag-roxo  { background: #EEEDFE; color: #3C3489; }
+    .tag-verde { background: #E1F5EE; color: #085041; }
+
+    .voltar {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #AFA9EC;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .voltar:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="voltar">← Voltar ao início</a>
+
+  <h1>Galeria de Personagens</h1>
+  <p class="subtitulo">Atividade 08 — HTML + CSS + JavaScript — Clique em um personagem</p>
+
+  <div class="galeria" id="galeria"></div>
+
+  <!-- Painel de detalhes (começa escondido) -->
+  <div id="detalhes">
+    <div id="det-avatar"></div>
+    <div>
+      <div id="det-nome"></div>
+      <div id="det-desc"></div>
+      <div id="det-tags"></div>
+    </div>
+  </div>
+
+  <script>
+    // Lista de personagens com suas informações
+    var personagens = [
+      {
+        iniciais:  "IM",
+        corAvatar: "av-coral",
+        nome:      "Iron Man",
+        tipo:      "Herói",
+        universo:  "Marvel",
+        poder:     "Armadura Repulsor",
+        desc:      "Gênio bilionário que construiu uma armadura tecnológica para salvar o mundo."
+      },
+      {
+        iniciais:  "GK",
+        corAvatar: "av-amarelo",
+        nome:      "Goku",
+        tipo:      "Guerreiro Z",
+        universo:  "Dragon Ball",
+        poder:     "Kamehameha",
+        desc:      "Saiyajin criado na Terra que busca sempre superar seus próprios limites."
+      },
+      {
+        iniciais:  "BM",
+        corAvatar: "av-roxo",
+        nome:      "Batman",
+        tipo:      "Herói",
+        universo:  "DC Comics",
+        poder:     "Intelecto e Gadgets",
+        desc:      "O Cavaleiro das Trevas de Gotham. Sem poderes, mas com vontade de ferro."
+      },
+      {
+        iniciais:  "HG",
+        corAvatar: "av-azul",
+        nome:      "Hermione",
+        tipo:      "Feiticeira",
+        universo:  "Harry Potter",
+        poder:     "Magia Avançada",
+        desc:      "A bruxa mais inteligente de Hogwarts, especialista em feitiços complexos."
+      },
+      {
+        iniciais:  "NT",
+        corAvatar: "av-verde",
+        nome:      "Naruto",
+        tipo:      "Ninja",
+        universo:  "Naruto",
+        poder:     "Rasengan",
+        desc:      "O ninja da Vila da Folha que nunca desiste e sonha em ser Hokage."
+      },
+      {
+        iniciais:  "MC",
+        corAvatar: "av-vermelho",
+        nome:      "Master Chief",
+        tipo:      "Supersoldado",
+        universo:  "Halo",
+        poder:     "Armadura Mjolnir",
+        desc:      "Spartan-117, último bastião da humanidade contra a ameaça Covenant."
+      }
+    ];
+
+    // Guarda qual personagem está selecionado (-1 = nenhum)
+    var selecionado = -1;
+
+    // Cria os cards da galeria dinamicamente
+    var galeria = document.getElementById("galeria");
+
+    for (var i = 0; i < personagens.length; i++) {
+      // Usa uma função imediata para capturar o valor correto de i
+      criarCard(i);
+    }
+
+    function criarCard(indice) {
+      var p   = personagens[indice];
+      var div = document.createElement("div");
+
+      div.className  = "item";
+      div.id         = "card" + indice;
+      div.innerHTML  = '<div class="avatar ' + p.corAvatar + '">' + p.iniciais + '</div>'
+                     + '<div class="item-nome">' + p.nome + '</div>'
+                     + '<div class="item-tipo">' + p.tipo + '</div>';
+
+      div.onclick = function() {
+        selecionarPersonagem(indice);
+      };
+
+      galeria.appendChild(div);
+    }
+
+    function selecionarPersonagem(indice) {
+      // Se clicou no mesmo que já está aberto, fecha
+      if (selecionado === indice) {
+        document.getElementById("card" + indice).classList.remove("selecionado");
+        document.getElementById("detalhes").classList.remove("visivel");
+        selecionado = -1;
+        return;
+      }
+
+      // Remove seleção anterior
+      if (selecionado >= 0) {
+        document.getElementById("card" + selecionado).classList.remove("selecionado");
+      }
+
+      // Marca o novo como selecionado
+      selecionado = indice;
+      document.getElementById("card" + indice).classList.add("selecionado");
+
+      // Preenche o painel de detalhes
+      var p = personagens[indice];
+
+      document.getElementById("det-avatar").className   = "avatar " + p.corAvatar;
+      document.getElementById("det-avatar").textContent = p.iniciais;
+      document.getElementById("det-nome").textContent   = p.nome;
+      document.getElementById("det-desc").textContent   = p.desc;
+      document.getElementById("det-tags").innerHTML     =
+        '<span class="tag tag-roxo">' + p.universo + '</span>' +
+        '<span class="tag tag-verde">' + p.poder + '</span>';
+
+      // Exibe o painel
+      document.getElementById("detalhes").classList.add("visivel");
+    }
+  </script>
+
+</body>
+</html>
